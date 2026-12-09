@@ -1,0 +1,12 @@
+{
+  "name": "songmath",
+  "displayName": "SongMath",
+  "repository": "https://github.com/Tablerjin/songmath",
+  "description": "宋老师数学建模全流程自动化 Skills 套件（SongMath）：支持输入「宋老师，帮我完成这道赛题」一键触发，涵盖赛题分析、模型构建、编码与科研绘图、DrawIO 流程图绘制、O 奖级纯黑 Typst/LaTeX 论文排版、自动验收及数模论文转 EI 会议论文。",
+  "suggestedPrompts": [
+    "宋老师，帮我完成这道赛题",
+    "用 songmath 启动数学建模，帮我完成这道赛题",
+    "检查我的数学建模工作流环境依赖（doctor）",
+    "将这篇完整数模论文改写为 IEEE 英文 EI 会议论文"
+  ]
+}

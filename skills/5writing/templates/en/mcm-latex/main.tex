@@ -1,0 +1,175 @@
+\documentclass[a4paper,12pt]{article}
+
+% ======== Packages ========
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+% ======== Fonts (Classic Palatino MCM O-Award Style) ========
+% On macOS use Palatino; on Linux/Overleaf fallback to TeX Gyre Pagella if needed
+\setmainfont{Palatino}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\graphicspath{{../figures/}}
+
+% ======== Typography, Spacing & Smart Float Tuning ========
+\setstretch{1.09}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font={small}, labelfont=bf, skip=5pt}
+% Prevent half-page whitespace gaps
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% ======== Variables (Replace per contest) ========
+\newcommand{\MCMYear}{2027}
+\newcommand{\TeamNumber}{2700000}
+\newcommand{\ProblemChosen}{A}
+\newcommand{\PaperTitle}{[Concise Two-Line Paper Title\\Second Line of Paper Title]}
+% Strictly 5 keywords
+\newcommand{\KeywordsText}{[Keyword 1]; [Keyword 2]; [Keyword 3]; [Keyword 4]; [Keyword 5]}
+
+% ======== Page Header ========
+\fancyhf{}
+\fancyhead[L]{\small Team \#\TeamNumber}
+\fancyhead[R]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\cfoot{}
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+
+% ======== Heading Formats ========
+\titleformat{\section}[block]{\Large\bfseries}{\thesection\quad}{0em}{}
+\titleformat{\subsection}[block]{\large\bfseries}{\thesubsection\quad}{0em}{}
+\titleformat{\subsubsection}[block]{\normalsize\bfseries}{\thesubsubsection\quad}{0em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.55em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+% ======== Code Block ========
+\lstset{
+  frame=tb,
+  framerule=0.6pt,
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color[gray]{0.97},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  showstringspaces=false,
+  breaklines=true,
+}
+
+% ======== Document ========
+\begin{document}
+
+% ---- Page 1: One-Page Summary Sheet (Top-Aligned 3-Column Header) ----
+\thispagestyle{empty}
+\vspace*{-2.6em}
+{\linespread{1.0}\selectfont
+\noindent
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  {\normalsize\bfseries Problem Chosen}\\[0.85em]
+  {\fontsize{20pt}{22pt}\selectfont \ProblemChosen}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.34\textwidth}
+  \centering
+  {\normalsize\bfseries \MCMYear}\\[0.08em]
+  {\normalsize\bfseries MCM/ICM}\\[0.08em]
+  {\normalsize\bfseries Summary Sheet}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  {\normalsize\bfseries Team Control Number}\\[0.85em]
+  {\fontsize{20pt}{22pt}\selectfont \TeamNumber}
+\end{minipage}
+\par}
+\vspace{0.12em}
+\noindent\rule{\textwidth}{1.1pt}\par
+\vspace{-0.05em}
+{\centering\fontsize{19pt}{22pt}\selectfont \PaperTitle\par}
+\vspace{0.35em}
+{\centering\normalsize\bfseries Summary\par}
+\vspace{0.25em}
+
+\begin{spacing}{1.02}
+\setlength{\parskip}{0.15em}
+[Summary prose: report methodology and high-level percentage improvements/accuracies only; avoid raw parameter values, dollar figures, or p-values. Must fit strictly on Page 1 together with exactly 5 keywords.]
+
+\vspace{0.3em}
+\noindent\textbf{Keywords:} \KeywordsText
+\end{spacing}
+\newpage
+
+% ---- Page 2: Table of Contents (Centered, Numeric Sections Only, Strictly 1 Page) ----
+\pagestyle{fancy}
+\renewcommand{\contentsname}{\centerline{\LARGE\bfseries Contents}}
+\setcounter{tocdepth}{2}
+{\linespread{1.22}\selectfont
+\setlength{\parskip}{0.22em}
+\tableofcontents
+}
+\newpage
+
+% ---- Main Content ----
+\input{sections/1_introduction}
+\input{sections/2_assumptions}
+\input{sections/3_model_design}
+\input{sections/4_solution}
+\input{sections/5_sensitivity}
+\input{sections/6_strengths_weaknesses}
+\input{sections/7_conclusions}
+
+% ---- References (7-12 real references) ----
+\newpage
+\input{references}
+
+% ---- Appendices (Excluded from numeric TOC) ----
+\newpage
+\appendix
+\section*{Appendix A \quad Core Code}
+\input{sections/A_code}
+
+% ---- AI Use Report (Narrative bullet format, NO tables; excluded from TOC & 25-page limit) ----
+\newpage
+\section*{Report on Use of AI}
+In accordance with the \MCMYear\ COMAP AI Use Policy, we document our transparent use of generative AI tools during the preparation of this solution. This report does not count toward the 25-page solution limit.
+
+\subsection*{1. AI Tools Utilized}
+\begin{itemize}
+  \item \textbf{Tool:} [Model / Assistant Name]
+  \item \textbf{Access Mode:} [Workspace / Purpose]
+\end{itemize}
+
+\subsection*{2. Summary of Usage Across Modeling Phases}
+\begin{itemize}
+  \item \textbf{Problem Analysis and Physical Modeling:} [Describe assistance and independent verification.]
+  \item \textbf{Simulation and Inversion Code:} [Describe assistance and independent verification.]
+  \item \textbf{Visualization and Diagrams:} [Describe assistance and independent verification.]
+  \item \textbf{LaTeX Drafting and Proofreading:} [Describe assistance and independent verification.]
+\end{itemize}
+
+\subsection*{3. Statement of Scientific Integrity}
+[Confirm zero fabricated data or references and full reproducibility.]
+
+\end{document}

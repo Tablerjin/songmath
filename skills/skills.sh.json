@@ -1,0 +1,32 @@
+{
+  "title": "SongMath Skills",
+  "description": "宋老师数学建模竞赛全流程自动化 Skills（SongMath）：输入「宋老师，帮我完成这道赛题」即可启动，从赛题分析、建模、编码、绘图到 O 奖级论文撰写与自动验收。",
+  "sections": [
+    {
+      "title": "工作流 Skills（按顺序使用）",
+      "skills": [
+        "songmath",
+        "2analysis-modeling",
+        "3coding-visual",
+        "4drawio",
+        "5writing",
+        "6verity"
+      ]
+    },
+    {
+      "title": "工具 Skills",
+      "skills": [
+        "doctor",
+        "typst-author",
+        "mathmodel-figure-templates",
+        "mathmodel-to-ei"
+      ]
+    },
+    {
+      "title": "内部依赖",
+      "skills": [
+        "_references"
+      ]
+    }
+  ]
+}
