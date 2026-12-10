@@ -242,6 +242,7 @@ PASS / FAIL
   - 正文、摘要、图注与备忘录中大量出现小括号 `()` 做补充说明、英文缩写或图表引用（例如 `(Figure 2)`、`(+21.7%)`、`(ST-DFO)`）；须改写为自然流畅的学术从句，除必要数学公式/编号外正文几乎不出现小括号。
   - 独立矢量图总数少于 20 张或多于 25 张；参考文献少于 7 篇或多于 12 篇，或 `References` 标题与 `[1]` 贴得过近、各文献条目间距过挤。
   - 主提交正文（不含 AI 报告）超过 25 页；或 Report on Use of AI 使用了表格。
+  - 除第 1 页 Summary Sheet（或独立赛制封面）外，第 2 页 Contents、全部正文章节、Memo、References、Appendix 或最末尾的 `Report on Use of AI` 任意一页缺失顶部页眉与页眉细横线（严禁在 `Report on Use of AI`、附录或目录处误用 `\pagestyle{plain}`、`\pagestyle{empty}`、`\thispagestyle{empty}` 或 `header: none` 取消页眉）。
 
 ## 警告标准
 

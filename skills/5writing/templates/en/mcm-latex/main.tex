@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{mathpazo}
 \usepackage{fontspec}
+\usepackage{indentfirst}
 \usepackage{setspace}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -23,7 +24,7 @@
 \setmainfont{Palatino}
 \setsansfont{Arial}
 \setmonofont{Courier New}
-\graphicspath{{../figures/}}
+\graphicspath{{sections/}{../figures/}}
 
 % ======== Typography, Spacing & Smart Float Tuning ========
 \setstretch{1.09}
@@ -48,10 +49,10 @@
 % Strictly 5 keywords
 \newcommand{\KeywordsText}{[Keyword 1]; [Keyword 2]; [Keyword 3]; [Keyword 4]; [Keyword 5]}
 
-% ======== Page Header ========
+% ======== Page Header (Active on ALL pages from Page 2 Contents through AI Use Report) ========
 \fancyhf{}
 \fancyhead[L]{\small Team \#\TeamNumber}
-\fancyhead[R]{\small Page \thepage\ of \pageref{LastPage}}
+\fancyhead[R]{\small Page \thepage\ of \pageref{SolutionLastPage}}
 \renewcommand{\headrulewidth}{0.5pt}
 \cfoot{}
 \pagestyle{fancy}
@@ -142,16 +143,24 @@
 
 % ---- References (7-12 real references) ----
 \newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \input{references}
 
-% ---- Appendices (Excluded from numeric TOC) ----
+% ---- Appendices (Optional; excluded from numeric TOC, still inside 25-page limit if included) ----
 \newpage
 \appendix
 \section*{Appendix A \quad Core Code}
 \input{sections/A_code}
+\phantomsection\label{SolutionLastPage}
 
 % ---- AI Use Report (Narrative bullet format, NO tables; excluded from TOC & 25-page limit) ----
+% CRITICAL: Retain \pagestyle{fancy} page header here! NEVER switch to \pagestyle{plain} or \pagestyle{empty}.
 \newpage
+\pagestyle{fancy}
+\fancyhead[L]{\small Team \#\TeamNumber}
+\fancyhead[R]{\small AI Use Report}
+\cfoot{}
 \section*{Report on Use of AI}
 In accordance with the \MCMYear\ COMAP AI Use Policy, we document our transparent use of generative AI tools during the preparation of this solution. This report does not count toward the 25-page solution limit.
 

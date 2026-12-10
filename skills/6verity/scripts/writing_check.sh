@@ -499,6 +499,38 @@ for path in typ_files:
 
 paper_text = "\n".join(combined)
 
+# Continuous running page-header check for papers that use top headers (e.g. MCM/ICM/APMCM):
+# Every page after the cover / Summary Sheet (including Contents, Body, Memo, References, Appendix,
+# AND Report on Use of AI) must keep the running page header; disabling headers via \pagestyle{plain/empty}
+# or header: none after the cover/Summary Sheet is a hard FAIL.
+main_nocomment = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in main_text.splitlines())
+if is_latex and (r"\fancyhead" in main_nocomment or "Summary Sheet" in main_nocomment):
+    # Split at start of Contents or first body section input
+    body_split = re.split(r"\\tableofcontents|\\input\s*\{sections/", main_nocomment, maxsplit=1)
+    if len(body_split) > 1:
+        after_cover = body_split[1]
+        bad_ps = re.findall(r"\\(?:this)?pagestyle\s*\{\s*(?:plain|empty)\s*\}", after_cover)
+        if bad_ps:
+            fail(
+                "page header disabled after Summary Sheet/cover via "
+                f"{bad_ps[0]}; all pages including Contents, body, References, Appendix, and Report on Use of AI must retain the running page header"
+            )
+    for spath in section_files + ([refs] if refs and refs.exists() else []):
+        stxt = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in read(spath).splitlines())
+        bad_sec_ps = re.findall(r"\\(?:this)?pagestyle\s*\{\s*(?:plain|empty)\s*\}", stxt)
+        if bad_sec_ps:
+            fail(f"page header disabled inside {spath.name} via {bad_sec_ps[0]}")
+elif is_typst and ("Summary Sheet" in main_text or "Report on Use of AI" in main_text):
+    typ_split = re.split(r"#outline\s*\(|#include\s+\"sections/", main_text, maxsplit=1)
+    if len(typ_split) > 1:
+        after_cover_typ = typ_split[1]
+        if re.search(r"#set\s+page\s*\([^)]*header\s*:\s*none", after_cover_typ, re.S):
+            fail(
+                "Typst page header disabled (header: none) after Summary Sheet; "
+                "all pages including Contents, body, References, Appendix, and Report on Use of AI must retain the running page header"
+            )
+
+
 if section_titles:
     info("section title order:")
     for idx, (name, title) in enumerate(section_titles, 1):

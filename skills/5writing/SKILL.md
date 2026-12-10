@@ -439,16 +439,20 @@ xelatex main.tex && xelatex main.tex
    - Summary Sheet（含 Keywords）必须**严格占满第 1 页且不溢出**。
    - 摘要正文**最多只写百分比类核心指标**（如误差百分比、准确率、方差缩减率、后验概率百分比），不堆砌具体参数、金额、原始统计量或复杂公式数值。
    - **关键词严格固定为 5 个**。
-3. **目录（Contents）舒展满页规范**：
-   - `Contents` 标题纯黑大号居中，**严格只占第 2 页 1 页**，且必须通过合理的条目间距与行距（Typst 调整 `outline.entry` 上下间距与 `depth: 2`–`3`；LaTeX 约 `1.22`–`1.35` 倍行距）使目录**舒展铺满整页约 75%–88% 高度**，严禁全部挤在页面上半部分留下半页空白。
+4. **目录（Contents）舒展满页规范**：
+   - `Contents` 标题纯黑大号居中，**严格只占第 2 页 1 页**，且必须通过合理的条目间距与行距（Typst 调整 `outline.entry` 上下间距与 `depth: 2`–`3`；LaTeX 约 `1.15`–`1.35` 倍行距）使目录**舒展铺满整页约 75%–88% 高度**，严禁全部挤在页面上半部分留下半页空白。
    - 目录**只收录主章节（如 1–7 及 Memo/References）**，**不得**收录 Appendix 代码和 Report on Use of AI。
    - 所有进入目录的一级与二级标题必须简短凝练，**严禁在标题中出现括号**。
-4. **紧密排版、智能浮动与零大段留白（严禁非大模块无故留白）**：
+5. **全页连续页眉规范（除第 1 页 Summary Sheet 外所有页面必须带页眉）**：
+   - 仅第 1 页 Summary Sheet（或独立赛制封面）不显示常规页眉页脚（LaTeX 用 `\thispagestyle{empty}`，Typst 局部设 `header: none, footer: none`）。
+   - **从第 2 页 `Contents` 起直至整份 PDF 的最后一页——涵盖 `Contents`、全部正文章节、独立 `Memo`、`References`、`Appendix` 以及最末尾的 `Report on Use of AI`——每一页都必须保留完整的纯黑页眉与 `0.5pt` 页眉下横线**（左侧 `Team #<队伍控制号>`，右侧主提交部分为 `Page X of <主提交总页数>` 或 `Page X of \pageref{LastPage}`，末尾不计入 25 页上限的 `Report on Use of AI` 页同样保留左侧 `Team #<队伍控制号>` 与页眉下横线、右侧标 `AI Use Report` 或页码，页脚统一留空 `\cfoot{}` / `footer: none`）。
+   - **严禁**在 `Report on Use of AI`、`References`、`Appendix` 或 `Contents` 处切换为 `\pagestyle{plain}`、`\pagestyle{empty}`、`\thispagestyle{empty}` 或 `header: none` 导致末尾或中间页面丢失页眉！
+6. **紧密排版、智能浮动与零大段留白（严禁非大模块无故留白）**：
    - 独立高质量矢量 PDF 图表总数**固定在 20–25 张区间**（不得少于 20 张）。
    - **紧密图文混排、严禁大段空白**：除大模块边界（Summary Sheet、Contents、独立一页 Memo、References、Appendix、Report on Use of AI）外，正文各章节之间与图文之间必须紧凑衔接，**禁止**因图片无法放下而在页底留下大段空白（>25% 页高）。
-   - **LaTeX 引擎**：所有图片一律使用智能浮动 **`[htbp]`** 并配合浮动比例调优（`topfraction=0.88`, `bottomfraction=0.88`, `textfraction=0.08`），**禁止滥用 `[H]`**；表格用 `tabularx{\textwidth}` 或 `\resizebox{\textwidth}{!}`，确保 0 处 `Overfull \hbox` > 2pt。
+   - **LaTeX 引擎**：在 `main.tex` 中设置 `\graphicspath{{sections/}{../figures/}}`（同时兼容 `sections/*.tex` 内的 `../../figures/xxx.pdf` 与验收脚本校验）；所有图片一律使用智能浮动 **`[htbp]`** 并配合浮动比例调优（`topfraction=0.88`, `bottomfraction=0.88`, `textfraction=0.08`），**禁止滥用 `[H]`**；表格用 `tabularx{\textwidth}` 或 `\resizebox{\textwidth}{!}`，确保 0 处 `Overfull \hbox` > 2pt。
    - **Typst 引擎**：必须全局启用 **`#set figure(placement: auto)`**（让图表自动向页顶/页底智能浮动，正文文字紧密环绕填满页面，彻底消除非浮动图表导致的大块留白！），同时控制图表宽度（通常 `78%`–`88%`）与合理段距，确保除大模块结束页外无难看的大段留白。
-6. **页数、参考文献排版与 AI 报告规范**：
-   - 主提交正文（含 Summary Sheet、Contents、Complete Solution、One-page Memo、References、可选 Appendix）严格 **$\le 25$ 页**，Report on Use of AI 占最后 1–2 页且不计入 25 页上限。
+7. **页数、参考文献排版与 AI 报告规范**：
+   - 主提交正文（含 Summary Sheet、Contents、Complete Solution、One-page Memo、References、可选 Appendix）严格 **$\le 25$ 页**，Report on Use of AI 占最后 1–2 页且不计入 25 页上限（但必须同样保留页眉）。
    - 参考文献数量控制在 **7–12 篇**，必须全部真实存在且在正文中被引用；**`References` 标题与第一条文献 `[1]` 之间需留出约 `1.2em` 呼吸间距，且各条文献之间的条目间距（Typst 使用 `+` 列表时各条之间必须空一行并设 `enum(tight: false, spacing: 1.45em–1.6em)`，否则紧凑列表会忽略 `spacing`；LaTeX 设 `\setlength{\itemsep}{0.75em–1.0em}`）与行距（`0.78em`–`0.82em`）必须舒展清晰，严禁所有参考文献挤在一起**。
-   - **Report on Use of AI 必须使用分点文字叙述，严禁使用表格**。
+   - **Report on Use of AI 必须使用分点文字叙述，严禁使用表格，且必须保留顶部页眉**。
