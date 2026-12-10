@@ -15,23 +15,13 @@
 // Running header active on EVERY page after Page 1 Summary Sheet (including Contents, Main Body, Memo, References, Appendices, AND Report on Use of AI)
 #let page-header = context {
   let curr = counter(page).get().first()
-  let matches = query(<end-of-main>)
-  let max-main = if matches.len() > 0 {
-    counter(page).at(matches.first().location()).first()
-  } else {
-    counter(page).final().first()
-  }
-  let right-label = if curr <= max-main {
-    [Page #curr of #max-main]
-  } else {
-    [AI Use Report]
-  }
+  let total = counter(page).final().first()
   set par(first-line-indent: 0pt)
   grid(
     columns: (1fr, 1fr),
     align: (left, right),
     text(font: serif, size: 9.5pt, fill: ink)[Team \# #team-number],
-    text(font: serif, size: 9.5pt, fill: ink)[#right-label],
+    text(font: serif, size: 9.5pt, fill: ink)[Page #curr of #total],
   )
   v(0.14em)
   line(length: 100%, stroke: 0.5pt + ink)
@@ -168,10 +158,7 @@
 #heading(level: 1, numbering: none, outlined: false)[Appendix A #h(1.0em) Core Code]
 #include "sections/A_code.typ"
 
-// Exact boundary of the <= 25-page counted MCM submission
-#metadata("end-of-main") <end-of-main>
-
-// ---- Report on Use of AI (Excluded from 25-Page Limit & Contents; Retains Running Page Header!) ----
+// ---- Report on Use of AI (Excluded from 25-Page Limit & Contents; Retains Page X of Total Header!) ----
 #pagebreak()
 #heading(level: 1, numbering: none, outlined: false)[Report on Use of AI]
 #v(0.5em)

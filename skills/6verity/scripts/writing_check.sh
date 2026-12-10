@@ -515,6 +515,13 @@ if is_latex and (r"\fancyhead" in main_nocomment or "Summary Sheet" in main_noco
                 "page header disabled after Summary Sheet/cover via "
                 f"{bad_ps[0]}; all pages including Contents, body, References, Appendix, and Report on Use of AI must retain the running page header"
             )
+        bad_rhead = re.findall(r"\\fancyhead\s*\[R\]\s*\{([^}]*)\}", after_cover)
+        for rh in bad_rhead:
+            if r"\thepage" not in rh:
+                fail(
+                    f"right page header overridden without page number ({rh.strip()}); "
+                    "top-right header must display continuous Page X of Y across all pages including Report on Use of AI"
+                )
     for spath in section_files + ([refs] if refs and refs.exists() else []):
         stxt = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in read(spath).splitlines())
         bad_sec_ps = re.findall(r"\\(?:this)?pagestyle\s*\{\s*(?:plain|empty)\s*\}", stxt)

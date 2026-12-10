@@ -443,9 +443,9 @@ xelatex main.tex && xelatex main.tex
    - `Contents` 标题纯黑大号居中，**严格只占第 2 页 1 页**，且必须通过合理的条目间距与行距（Typst 调整 `outline.entry` 上下间距与 `depth: 2`–`3`；LaTeX 约 `1.15`–`1.35` 倍行距）使目录**舒展铺满整页约 75%–88% 高度**，严禁全部挤在页面上半部分留下半页空白。
    - 目录**只收录主章节（如 1–7 及 Memo/References）**，**不得**收录 Appendix 代码和 Report on Use of AI。
    - 所有进入目录的一级与二级标题必须简短凝练，**严禁在标题中出现括号**。
-5. **全页连续页眉规范（除第 1 页 Summary Sheet 外所有页面必须带页眉）**：
+5. **全页连续页眉规范（除第 1 页 Summary Sheet 外所有页面必须带统一页码页眉）**：
    - 仅第 1 页 Summary Sheet（或独立赛制封面）不显示常规页眉页脚（LaTeX 用 `\thispagestyle{empty}`，Typst 局部设 `header: none, footer: none`）。
-   - **从第 2 页 `Contents` 起直至整份 PDF 的最后一页——涵盖 `Contents`、全部正文章节、独立 `Memo`、`References`、`Appendix` 以及最末尾的 `Report on Use of AI`——每一页都必须保留完整的纯黑页眉与 `0.5pt` 页眉下横线**（左侧 `Team #<队伍控制号>`，右侧主提交部分为 `Page X of <主提交总页数>` 或 `Page X of \pageref{LastPage}`，末尾不计入 25 页上限的 `Report on Use of AI` 页同样保留左侧 `Team #<队伍控制号>` 与页眉下横线、右侧标 `AI Use Report` 或页码，页脚统一留空 `\cfoot{}` / `footer: none`）。
+   - **从第 2 页 `Contents` 起直至整份 PDF 的最后一页——涵盖 `Contents`、全部正文章节、独立 `Memo`、`References`、`Appendix` 以及最末尾的 `Report on Use of AI`——每一页都必须保留完全一致的纯黑页眉与 `0.5pt` 页眉下横线**：左侧固定为 `Team #<队伍控制号>`，**右侧统一固定为连续总页码 `Page X of Y`（`Y` 即包含末尾 `Report on Use of AI` 在内的整份 PDF 物理总页数，LaTeX 使用 `\usepackage{lastpage}` 配合 `Page \thepage\ of \pageref{LastPage}`，Typst 使用 `Page #curr of #total` 其中 `total = counter(page).final().first()`），严禁在右上角把页码改成 `AI Use Report` 等模块名称**；页脚统一留空（`\cfoot{}` / `footer: none`）。
    - **严禁**在 `Report on Use of AI`、`References`、`Appendix` 或 `Contents` 处切换为 `\pagestyle{plain}`、`\pagestyle{empty}`、`\thispagestyle{empty}` 或 `header: none` 导致末尾或中间页面丢失页眉！
 6. **紧密排版、智能浮动与零大段留白（严禁非大模块无故留白）**：
    - 独立高质量矢量 PDF 图表总数**固定在 20–25 张区间**（不得少于 20 张）。

@@ -52,7 +52,7 @@
 % ======== Page Header (Active on ALL pages from Page 2 Contents through AI Use Report) ========
 \fancyhf{}
 \fancyhead[L]{\small Team \#\TeamNumber}
-\fancyhead[R]{\small Page \thepage\ of \pageref{SolutionLastPage}}
+\fancyhead[R]{\small Page \thepage\ of \pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.5pt}
 \cfoot{}
 \pagestyle{fancy}
@@ -152,15 +152,12 @@
 \appendix
 \section*{Appendix A \quad Core Code}
 \input{sections/A_code}
-\phantomsection\label{SolutionLastPage}
 
 % ---- AI Use Report (Narrative bullet format, NO tables; excluded from TOC & 25-page limit) ----
-% CRITICAL: Retain \pagestyle{fancy} page header here! NEVER switch to \pagestyle{plain} or \pagestyle{empty}.
+% CRITICAL: Retain the exact same \pagestyle{fancy} header (Team # on left, Page X of \pageref{LastPage} on right)!
+% NEVER switch to \pagestyle{plain}, \pagestyle{empty}, or replace the right-hand page number with text.
 \newpage
 \pagestyle{fancy}
-\fancyhead[L]{\small Team \#\TeamNumber}
-\fancyhead[R]{\small AI Use Report}
-\cfoot{}
 \section*{Report on Use of AI}
 In accordance with the \MCMYear\ COMAP AI Use Policy, we document our transparent use of generative AI tools during the preparation of this solution. This report does not count toward the 25-page solution limit.
 
